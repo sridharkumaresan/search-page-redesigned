@@ -1,0 +1,147 @@
+@keyframes ambient-wave-float-far {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(24px, -8px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ambient-wave-float-mid {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-30px, 9px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ambient-wave-float-near {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, 4px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ambient-crest-glow {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes ambient-aurora-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(20px, -16px, 0) scale(1.05); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes ambient-aurora-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-16px, 12px, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.ambient-wave-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.ambient-wave-bg__aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(6px);
+  will-change: transform;
+}
+
+.ambient-wave-bg__aurora--top {
+  width: min(70vw, 780px);
+  height: min(70vw, 780px);
+  top: -48%;
+  left: 26%;
+  background: radial-gradient(circle at 50% 50%, rgba(150, 215, 255, 0.3) 0%, rgba(150, 215, 255, 0.12) 40%, transparent 74%);
+  animation: ambient-aurora-drift-a 44s ease-in-out infinite;
+}
+
+.ambient-wave-bg__aurora--left {
+  width: min(58vw, 660px);
+  height: min(58vw, 660px);
+  bottom: -54%;
+  left: -18%;
+  background: radial-gradient(circle at 58% 46%, rgba(112, 190, 240, 0.28) 0%, rgba(112, 190, 240, 0.11) 42%, transparent 75%);
+  animation: ambient-aurora-drift-b 52s ease-in-out infinite;
+}
+
+.ambient-wave-bg__aurora--right {
+  width: min(52vw, 560px);
+  height: min(52vw, 560px);
+  bottom: -50%;
+  right: -14%;
+  background: radial-gradient(circle at 40% 42%, rgba(132, 210, 255, 0.24) 0%, rgba(132, 210, 255, 0.09) 45%, transparent 78%);
+  animation: ambient-aurora-drift-a 48s ease-in-out infinite;
+}
+
+.ambient-wave-bg__wave {
+  position: absolute;
+  width: 135%;
+  left: -16%;
+  will-change: transform;
+}
+
+.ambient-wave-bg__wave--far {
+  height: 62%;
+  bottom: -14%;
+  animation: ambient-wave-float-far 34s ease-in-out infinite;
+}
+
+.ambient-wave-bg__wave--mid {
+  height: 60%;
+  bottom: -17%;
+  animation: ambient-wave-float-mid 42s ease-in-out infinite;
+}
+
+.ambient-wave-bg__wave--near {
+  height: 58%;
+  bottom: -20%;
+  animation: ambient-wave-float-near 38s ease-in-out infinite;
+}
+
+.ambient-wave-bg__crest {
+  position: absolute;
+  width: 132%;
+  height: 42%;
+  left: -14%;
+  bottom: 0%;
+  will-change: transform, opacity;
+  animation:
+    ambient-wave-float-mid 40s ease-in-out infinite,
+    ambient-crest-glow 16s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(160, 223, 255, 0.3));
+}
+
+.ambient-wave-bg__crest--soft {
+  height: 40%;
+  bottom: -2%;
+  animation:
+    ambient-wave-float-near 36s ease-in-out infinite,
+    ambient-crest-glow 18s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(160, 223, 255, 0.2));
+}
+
+.ambient-wave-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0.5px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.ambient-wave-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(170, 228, 255, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(1, 26, 52, 0.05) 0%, rgba(1, 26, 52, 0.28) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-wave-bg__aurora,
+  .ambient-wave-bg__wave,
+  .ambient-wave-bg__crest {
+    animation: none;
+  }
+}

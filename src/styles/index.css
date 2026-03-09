@@ -1,0 +1,103 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+@import './ambient-wave-background.css';
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes overlaySlideIn {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+/* ─── Search Box Gradient Border ─── */
+@keyframes border-gradient-spin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.search-box-wrapper {
+  position: relative;
+  border-radius: 16px;
+  padding: 2.5px;
+  background: rgba(255, 255, 255, 0.15);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-box-wrapper.is-active {
+  background: linear-gradient(
+    90deg,
+    #4fc3f7 0%,
+    #00e5ff 16%,
+    #ffffff 33%,
+    #80d8ff 50%,
+    #00e5ff 66%,
+    #4fc3f7 83%,
+    #ffffff 100%
+  );
+  background-size: 400% 100%;
+  animation: border-gradient-spin 4s linear infinite;
+  box-shadow:
+    0 0 20px -4px rgba(79, 195, 247, 0.3),
+    0 0 40px -8px rgba(0, 174, 239, 0.15);
+}
+
+.search-box-inner {
+  background: white;
+  border-radius: 13.5px;
+  transition: box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.search-box-wrapper.is-active .search-box-inner {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ─── AI Mode button shimmer ─── */
+@keyframes ai-shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ─── Hide scrollbar for tabs ─── */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Fade in animation for loaded results ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Staggered card fade in ─── */
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Subtle section highlight when loaded ─── */
+@keyframes sectionLoaded {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.15); }
+  50% { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
